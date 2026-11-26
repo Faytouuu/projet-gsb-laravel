@@ -10,4 +10,6 @@ Route::get('/', function () {
 Route::get('/connecter', [VisiteurController::class, 'login']);
 Route::post('/authentifier', [VisiteurController::class, 'auth']);
 Route::get('/deconnecter', [VisiteurController::class, 'logout']);
-Route::get('/listerFrais', [FraisController::class, 'listfrais']);
+Route::get('/listerFrais', [FraisController::class, 'listFrais']);
+Route::get('/ajouterFrais', [FraisController::class, 'addFrais']);
+Route::POST('/validerFrais', [FraisController::class, 'validFrais']);

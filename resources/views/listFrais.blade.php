@@ -17,12 +17,12 @@
         </thead>
         @foreach($fiches as $frais)
             <tr>
-                <td>{{$emp->mois}}</td>
-                <td>{{$emp->montant}}</td>
-                <td>{{$emp->nbjustificatifs}}</td>
-                <td>{{$emp->montantvalide}}</td>
-                <td>{{$emp->etat}}</td>
-                <td>{{$emp->modifier}}</td>
+                <td>{{$frais->anneemois}}</td>
+                <td></td>
+                <td>{{$frais->nbjustificatifs}}</td>
+                <td>{{$frais->montantvalide}}</td>
+                <td>{{$frais->id_etat}}</td>
+                <td><a href="{{url('/') }}"method="POST">modifier</a></td>
             </tr>
         @endforeach
     </table>

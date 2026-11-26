@@ -15,6 +15,7 @@ class VisiteurService extends Controller
 
         if ($visiteur && $visiteur->pwd_visiteur == $pwd) {
             Session::put('id_visiteur', $visiteur->id_visiteur);
+            Session::put('visiteur', "$visiteur->prenom_visiteur $visiteur->nom_visiteur");
             return true;
         }
         return false;

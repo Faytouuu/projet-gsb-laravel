@@ -13,3 +13,4 @@ Route::get('/deconnecter', [VisiteurController::class, 'logout']);
 Route::get('/listerFrais', [FraisController::class, 'listFrais']);
 Route::get('/ajouterFrais', [FraisController::class, 'addFrais']);
 Route::POST('/validerFrais', [FraisController::class, 'validFrais']);
+Route::get('/editerFrais/{id}', [FraisController::class, 'editFrais']);

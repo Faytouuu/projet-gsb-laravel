@@ -14,3 +14,4 @@ Route::get('/listerFrais', [FraisController::class, 'listFrais']);
 Route::get('/ajouterFrais', [FraisController::class, 'addFrais']);
 Route::POST('/validerFrais', [FraisController::class, 'validFrais']);
 Route::get('/editerFrais/{id}', [FraisController::class, 'editFrais']);
+Route::get('/supprimerFrais/{id}', [FraisController::class, 'removeFrais']);

@@ -16,6 +16,13 @@
 
         <div class="col-md-12 card card-body bg-light">
             <div class="form-group">
+                <label class="col-md-3">Titre</label>
+                <div class="col-md-6">
+                    <input type="text" name="titre" class="form-control" maxlength="50" value="{{ $frais->titre }}">
+                </div>
+            </div>
+
+            <div class="form-group">
                 <label class="col-md-3">Mois</label>
                 <div class="col-md-6">
                     <input type="text" name="mois" class="form-control" maxlength="7" value="{{ $frais->anneemois }}" placeholder="MM-AAAA" required>
@@ -51,7 +58,11 @@
             <div class="form-group">
                 <label class="col-md-3">Etat</label>
                 <div class="col-md-6">
-                    <input type="number" name="etat" class="form-control" min="1" max="4" value="{{ $frais->id_etat }}" required>
+                    <select name="etat" class="form-control" required>
+                        @foreach($etats as $etat)
+                            <option value="{{ $etat->id_etat }}" @if($etat->id_etat == $frais->id_etat) selected @endif>{{ $etat->lib_etat }}</option>
+                        @endforeach
+                    </select>
                 </div>
             </div>
 
@@ -59,6 +70,9 @@
             <div class="d-flex gap-2">
                 <button type="submit" class="btn btn-primary btn-sm" style="width:auto">Valider</button>
                 <a href="{{ url('/') }}" class="btn btn-secondary btn-sm" style="width:auto">Annuler</a>
+                @if($frais->id_frais)
+                    <a id="suppr" href="{{ url('/supprimerFrais/'.$frais->id_frais) }}" class="btn btn-danger btn-sm" style="width:auto" onclick="return confirm('Supprimer cette fiche de frais ?');">Supprimer</a>
+                @endif
             </div>
         </div>
     </form>
